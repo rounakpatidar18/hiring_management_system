@@ -1,24 +1,26 @@
-# README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+---
 
-Things you may want to cover:
+## ⚡ Real-Time Features (Turbo)
+Recruiters can update application status (Shortlist / Reject) without page reloads using Turbo Streams, improving UX and performance.
 
-* Ruby version
+---
 
-* System dependencies
+## 📊 Admin Analytics
+Admin dashboard provides:  
+- Users by role  
+- Applications by status  
+- Jobs posted over time  
+- Visual charts using Chart.js  
 
-* Configuration
+---
 
-* Database creation
+## 🐳 Running with Docker (Recommended)
 
-* Database initialization
+### Prerequisites
+- Docker  
+- Docker Compose  
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```bash
+docker-compose build
+docker-compose up
