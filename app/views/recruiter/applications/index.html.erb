@@ -1,0 +1,39 @@
+<h3 class="fw-bold mb-3">Job Applications</h3>
+
+<table class="table table-bordered shadow-sm">
+  <thead class="table-dark">
+    <tr>
+      <th>Candidate</th>
+      <th>Status</th>
+      <th>Resume</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @applications.each do |app| %>
+      <tr>
+        <td><%= app.user.email %></td>
+        <td>
+          <span class="badge bg-info">
+            <%= app.status.capitalize %>
+          </span>
+        </td>
+        <td>
+          <%= link_to "Download",
+              rails_blob_path(app.resume, disposition: "attachment"),
+              class: "btn btn-sm btn-secondary" %>
+        </td>
+        <td>
+          <%= link_to "Shortlist",
+              shortlist_path(app),
+              class: "btn btn-sm btn-success" %>
+
+          <%= link_to "Reject",
+              reject_path(app),
+              class: "btn btn-sm btn-danger" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
