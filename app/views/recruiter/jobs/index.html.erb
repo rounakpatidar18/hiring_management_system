@@ -1,0 +1,24 @@
+<h2 class="fw-bold mb-4">My Posted Jobs</h2>
+
+<div class="row">
+  <% @jobs.each do |job| %>
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title"><%= job.title %></h5>
+          <p class="text-muted"><%= job.location %></p>
+
+          <p class="mb-2">
+            <span class="badge bg-primary">
+              <%= job.job_applications.count %> Applications
+            </span>
+          </p>
+
+          <%= link_to "View Applications",
+              recruiter_job_path(job),
+              class: "btn btn-outline-primary btn-sm" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

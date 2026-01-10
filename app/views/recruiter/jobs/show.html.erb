@@ -1,0 +1,27 @@
+<h3 class="fw-bold mb-3"><%= @job.title %></h3>
+<p class="text-muted"><%= @job.location %></p>
+
+<hr>
+
+<h5 class="mb-3">Applications</h5>
+
+<% if @applications.any? %>
+  <table class="table table-bordered shadow-sm">
+    <thead class="table-dark">
+      <tr>
+        <th>Candidate</th>
+        <th>Status</th>
+        <th>Resume</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @applications.each do |app| %>
+        <%= render "recruiter/application_row", app: app %>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="text-muted">No applications yet.</p>
+<% end %>

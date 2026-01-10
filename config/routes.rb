@@ -8,6 +8,9 @@ Rails.application.routes.draw do
   namespace :admin do
     get "dashboard", to: "dashboard#index"
   end
+  namespace :recruiter do
+    resources :jobs, only: [:index, :show]
+  end
 
   namespace :api do
     namespace :v1 do
