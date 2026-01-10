@@ -1,35 +1,91 @@
 @import 'bootstrap/scss/bootstrap';
 @import 'bootstrap-icons/font/bootstrap-icons';
+
 body {
   font-family: "Inter", sans-serif;
 }
 
+/* Card Styling */
 .card {
   border-radius: 12px;
+
+  /* Responsive padding */
+  padding: 1rem;
+
+  /* Adjust font-size for small screens */
+  h5 {
+    font-size: 1.1rem;
+    letter-spacing: 0.3px;
+
+    @media (max-width: 576px) {
+      font-size: 1rem;
+    }
+  }
+
+  .card-title {
+    font-weight: 600;
+
+    @media (max-width: 576px) {
+      font-size: 1rem;
+    }
+  }
 }
 
+/* Button Styling */
 .btn {
   border-radius: 8px;
+  padding: 0.5rem 1rem;
+
+  @media (max-width: 576px) {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
 }
 
+/* Badge Styling */
 .badge {
   font-size: 0.9rem;
+  padding: 6px 10px;
+
+  @media (max-width: 576px) {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+  }
 }
+
+/* Table Styling */
 table th {
   font-weight: 600;
 }
 
 .table td {
   vertical-align: middle;
+
+  /* Make table text smaller on small screens */
+  @media (max-width: 576px) {
+    font-size: 0.85rem;
+  }
 }
 
-.card h5 {
-  letter-spacing: 0.3px;
+/* Optional: Make tables horizontally scrollable on mobile */
+@media (max-width: 576px) {
+  .table-responsive {
+    overflow-x: auto;
+  }
 }
-.card-title {
-  font-weight: 600;
-}
+.navbar-nav .nav-link {
+  padding: 0.5rem 1rem;
 
-.badge {
-  padding: 6px 10px;
+  @media (max-width: 576px) {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+}
+.navbar-nav .nav-link {
+  padding: 0.5rem 1rem;
+
+  @media (max-width: 576px) {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
 }

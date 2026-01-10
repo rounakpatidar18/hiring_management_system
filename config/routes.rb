@@ -9,7 +9,7 @@ Rails.application.routes.draw do
     get "dashboard", to: "dashboard#index"
   end
   namespace :recruiter do
-    resources :jobs, only: [:index, :show]
+    resources :jobs, only: [ :index, :show ]
   end
 
   namespace :api do
@@ -32,3 +32,12 @@ end
 #   password_confirmation: "password123",
 #   role: :admin
 # )
+
+# user = User.create(email: "recruiter@gmail.com",
+# password: "recruiter",
+# password_confirmation: "recruiter", role: :recruiter)
+# recruiter
+
+# user = User.create(email: "r@gmail.",
+# password: "rounak",
+# password_confirmation: "rounak", role: :candidate)

@@ -2,9 +2,15 @@
   <div class="container">
     <%= link_to "HiringApp", root_path, class: "navbar-brand fw-bold" %>
 
-    <div class="collapse navbar-collapse">
-      <ul class="navbar-nav ms-auto">
+    <!-- Mobile toggle button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" 
+            aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
+    <!-- Collapsible navbar -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
         <% if user_signed_in? %>
           <li class="nav-item">
             <span class="nav-link text-warning">
@@ -26,6 +32,7 @@
               <%= link_to "Admin Dashboard", admin_dashboard_path, class: "nav-link" %>
             </li>
           <% end %>
+
           <li class="nav-item">
             <%= link_to "My Profile", profile_path, class: "nav-link" %>
           </li>
@@ -37,7 +44,8 @@
                 class: "btn btn-link nav-link text-danger",
                 form_class: "d-inline" %>
           </li>
-          <% else %>
+
+        <% else %>
           <li class="nav-item">
             <%= link_to "Login", new_user_session_path, class: "nav-link" %>
           </li>
@@ -45,7 +53,6 @@
             <%= link_to "Sign Up", new_user_registration_path, class: "nav-link" %>
           </li>
         <% end %>
-
       </ul>
     </div>
   </div>

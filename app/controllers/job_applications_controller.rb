@@ -1,11 +1,11 @@
 class JobApplicationsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_application, only: [:shortlist, :reject]
+  before_action :set_application, only: [ :shortlist, :reject ]
 
   # -------------------------
   # Candidate actions
   # -------------------------
-  before_action :authenticate_candidate!, only: [:create]
+  before_action :authenticate_candidate!, only: [ :create ]
 
   def create
     job = Job.find(params[:job_id])
@@ -21,7 +21,7 @@ class JobApplicationsController < ApplicationController
   # -------------------------
   # Recruiter actions
   # -------------------------
-  before_action :authenticate_recruiter!, only: [:shortlist, :reject]
+  before_action :authenticate_recruiter!, only: [ :shortlist, :reject ]
 
   def shortlist
     @application.shortlisted!
