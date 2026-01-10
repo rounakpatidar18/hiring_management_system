@@ -4,7 +4,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   # Enum for roles
-  enum role: { admin: 0, recruiter: 1, candidate: 2 }
+  enum :role, { admin: 0, recruiter: 1, candidate: 2 }
 
   # Associations
   has_many :job_applications, dependent: :destroy

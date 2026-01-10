@@ -1,0 +1,27 @@
+<%= turbo_frame_tag dom_id(app) do %>
+  <tr>
+    <td><%= app.user.email %></td>
+
+    <td>
+      <%= render "job_applications/status_badge", application: app %>
+    </td>
+
+    <td>
+      <%= link_to "Download",
+          rails_blob_path(app.resume, disposition: "attachment"),
+          class: "btn btn-sm btn-outline-secondary" %>
+    </td>
+
+    <td>
+      <%= link_to "Shortlist",
+          shortlist_job_application_path(app),
+          data: { turbo_method: :patch },
+          class: "btn btn-sm btn-success me-1" %>
+
+      <%= link_to "Reject",
+          reject_job_application_path(app),
+          data: { turbo_method: :patch },
+          class: "btn btn-sm btn-danger" %>
+    </td>
+  </tr>
+<% end %>

@@ -12,28 +12,7 @@
 
   <tbody>
     <% @applications.each do |app| %>
-      <tr>
-        <td><%= app.user.email %></td>
-        <td>
-          <span class="badge bg-info">
-            <%= app.status.capitalize %>
-          </span>
-        </td>
-        <td>
-          <%= link_to "Download",
-              rails_blob_path(app.resume, disposition: "attachment"),
-              class: "btn btn-sm btn-secondary" %>
-        </td>
-        <td>
-          <%= link_to "Shortlist",
-              shortlist_path(app),
-              class: "btn btn-sm btn-success" %>
-
-          <%= link_to "Reject",
-              reject_path(app),
-              class: "btn btn-sm btn-danger" %>
-        </td>
-      </tr>
+      <%= render "recruiter/application_row", app: app %>
     <% end %>
   </tbody>
 </table>

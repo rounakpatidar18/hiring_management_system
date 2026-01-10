@@ -1,0 +1,9 @@
+<% badge_class = case application.status
+  when "applied" then "bg-warning"
+  when "shortlisted" then "bg-success"
+  when "rejected" then "bg-danger"
+end %>
+
+<span class="badge <%= badge_class %>">
+  <%= application.status.capitalize %>
+</span>

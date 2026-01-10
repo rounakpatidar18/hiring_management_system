@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   devise_for :users
-
+  resource :profile, only: :show
   resources :jobs do
     resources :job_applications, only: :create
   end
@@ -12,6 +12,12 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       resources :jobs
+    end
+  end
+  resources :job_applications, only: [] do
+    member do
+      patch :shortlist
+      patch :reject
     end
   end
 

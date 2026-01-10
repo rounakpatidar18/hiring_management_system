@@ -1,0 +1,3 @@
+<%= turbo_stream.replace dom_id(@application) do %>
+  <%= render partial: "recruiter/application_row", locals: { app: @application } %>
+<% end %>
