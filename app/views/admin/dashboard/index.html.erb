@@ -1,26 +1,91 @@
-<h2 class="fw-bold mb-4">Admin Dashboard</h2>
+<h2 class="fw-bold mb-4">Admin Analytics Dashboard</h2>
 
-<div class="row text-center">
-
+<!-- ================= TOP STATS ================= -->
+<div class="row mb-4 text-center">
   <div class="col-md-4">
     <div class="card shadow p-4">
-      <h5>Total Users</h5>
-      <h2 class="text-primary"><%= @users %></h2>
+      <h6>Total Users</h6>
+      <h2 class="text-primary"><%= @total_users %></h2>
     </div>
   </div>
 
   <div class="col-md-4">
     <div class="card shadow p-4">
-      <h5>Total Jobs</h5>
-      <h2 class="text-success"><%= @jobs %></h2>
+      <h6>Total Jobs</h6>
+      <h2 class="text-success"><%= @total_jobs %></h2>
     </div>
   </div>
 
   <div class="col-md-4">
     <div class="card shadow p-4">
-      <h5>Total Applications</h5>
-      <h2 class="text-warning"><%= @applications %></h2>
+      <h6>Total Applications</h6>
+      <h2 class="text-warning"><%= @total_applications %></h2>
     </div>
   </div>
-
 </div>
+
+<!-- ================= CHARTS ================= -->
+<div class="row">
+  <!-- USERS BY ROLE -->
+  <div class="col-md-6 mb-4">
+    <div class="card shadow p-4">
+      <h5 class="fw-bold mb-3">Users by Role</h5>
+      <canvas id="usersByRoleChart"></canvas>
+    </div>
+  </div>
+
+  <!-- APPLICATIONS BY STATUS -->
+  <div class="col-md-6 mb-4">
+    <div class="card shadow p-4">
+      <h5 class="fw-bold mb-3">Applications by Status</h5>
+      <canvas id="applicationsByStatusChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ================= JOBS OVER TIME ================= -->
+<div class="card shadow p-4 mb-4">
+  <h5 class="fw-bold mb-3">Jobs Posted Over Time</h5>
+  <canvas id="jobsByDayChart"></canvas>
+</div>
+
+<!-- ================= PASS DATA TO JS ================= -->
+<script>
+  document.addEventListener("turbo:load", () => {
+
+    // Users by Role
+    new Chart(document.getElementById("usersByRoleChart"), {
+      type: "pie",
+      data: {
+        labels: <%= raw @users_by_role.keys.map(&:capitalize).to_json %>,
+        datasets: [{
+          data: <%= raw @users_by_role.values.to_json %>
+        }]
+      }
+    });
+
+    // Applications by Status
+    new Chart(document.getElementById("applicationsByStatusChart"), {
+      type: "doughnut",
+      data: {
+        labels: <%= raw @applications_by_status.keys.map(&:capitalize).to_json %>,
+        datasets: [{
+          data: <%= raw @applications_by_status.values.to_json %>
+        }]
+      }
+    });
+
+    // Jobs Over Time
+    new Chart(document.getElementById("jobsByDayChart"), {
+      type: "line",
+      data: {
+        labels: <%= raw @jobs_by_day.keys.to_json %>,
+        datasets: [{
+          label: "Jobs",
+          data: <%= raw @jobs_by_day.values.to_json %>,
+          tension: 0.3
+        }]
+      }
+    });
+  });
+</script>
